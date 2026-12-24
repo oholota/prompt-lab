@@ -1,0 +1,24 @@
+# A prompt file holds the wording AND everything else that decides the result:
+# the model, its pinned version and the parameters. It lives in git like code.
+#
+# Session 1 homework: write the system message (replace both TODO lines), keep the rest.
+id: classify
+version: 0.1.0
+description: Category and priority of an Orbita support ticket.
+model: gpt-4.1-mini            # Azure OpenAI deployment name
+model_version: "2025-04-14"    # pinned model version; eval.py warns if another version answers
+parameters:
+  temperature: 0
+  max_tokens: 60
+  seed: 7
+output: Classification         # schema in promptlab/schemas.py
+messages:
+  - role: system
+    content: |
+      TODO: who the assistant is, the task, every category and priority
+      TODO: with a one-line definition, one or two examples, and where the ticket is.
+  - role: user
+    content: |
+      <ticket>
+      {{ticket}}
+      </ticket>

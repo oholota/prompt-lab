@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.cache/
+# the prototype's call log (session 4) stays on your laptop
+logs/
+.DS_Store
+# the image file and corporate certificates stay outside git
+*.tar
+docker/certs/*.crt

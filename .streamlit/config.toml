@@ -1,0 +1,14 @@
+# Streamlit settings for the prototype (session 4), read from the folder you start it in.
+[server]
+headless = true                  # do not try to open a browser inside the container
+address = "localhost"            # on a laptop without containers: this laptop only. The container
+                                 # sets 0.0.0.0 in docker-compose.yml, which publishes 8501 on 127.0.0.1
+port = 8501
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false         # no usage statistics leave the laptop
+serverAddress = "localhost"
+
+[client]
+toolbarMode = "minimal"          # no Deploy button: the prototype never goes to an outside cloud

@@ -1,0 +1,5 @@
+# The image needs only these; everything else (and .env above all) stays out.
+*
+!requirements.txt
+!constraints.txt
+!docker/

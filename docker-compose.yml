@@ -1,0 +1,32 @@
+# Prompt lab: one container with Python, Jupyter (port 8888) and Streamlit (port 8501, session 4).
+#
+#   docker compose up -d                               # start, then open http://localhost:8888
+#   docker compose exec lab python tools/selftest.py --no-git
+#   docker compose exec lab python eval.py classify
+#   docker compose exec lab streamlit run app/app.py   # session 4, then open http://localhost:8501
+#   docker compose down                                # stop
+#
+# Podman: the same commands with "podman compose".
+# The repository folder is mounted into the container: the files you edit in VS Code are the
+# files the container runs. .env is read from the repository root at run time and never goes
+# into the image.
+services:
+  lab:
+    image: promptlab:1.0
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: promptlab
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - .:/workspace
+    environment:
+      # Corporate proxy, if you have one: set these on your laptop, they are passed through.
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1}
+      # Streamlit (session 4) listens on all interfaces inside the container; the port is
+      # published on 127.0.0.1 only (see ports above).
+      STREAMLIT_SERVER_ADDRESS: "0.0.0.0"

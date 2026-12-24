@@ -1,0 +1,3 @@
+# Line endings: LF in every working copy, also on Windows (core.autocrlf=true).
+# The pre-commit hook and the container entrypoint are shell scripts and break with CRLF.
+* text=auto eol=lf

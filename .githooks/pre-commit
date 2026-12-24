@@ -1,0 +1,15 @@
+#!/bin/sh
+# Secret check before every commit: tools/check_secrets.py (exit code 3 = secret found).
+# Turn it on once per clone:  git config core.hooksPath .githooks
+for PY in python3 python "py -3"; do
+  if $PY -c "import sys" >/dev/null 2>&1; then
+    exec $PY tools/check_secrets.py
+  fi
+done
+# No Python on the laptop: use the course container if it is running.
+docker compose exec -T lab python tools/check_secrets.py
+code=$?
+[ $code -eq 3 ] && exit 3
+[ $code -eq 0 ] && exit 0
+echo "WARNING: secret check skipped - no Python here and the course container is not running."
+exit 0
